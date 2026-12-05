@@ -17,6 +17,7 @@ import {
 } from "./StoryMotion";
 import { ScrollBand, ProcessScroll, Tuner } from "./StorySections";
 import ProjectShelf from "./ProjectShelf";
+import OpenSourceSection from "./OpenSourceSection";
 import {
   SiReact, SiNextdotjs, SiGreensock, SiFramer, SiTypescript, SiJavascript,
   SiTailwindcss, SiNodedotjs, SiExpress, SiRedis, SiSocketdotio,
@@ -26,7 +27,7 @@ import {
 
 const GITHUB_USER = "harshit-tiwari-codebase";
 const GITHUB_BASE = `https://github.com/${GITHUB_USER}`;
-const EMAIL = "harshittiwari20044@gmail.com";
+const EMAIL = "harshit20112005@gmail.com";
 const EASE = [0.16, 1, 0.3, 1];
 const FOOTER_WORDMARK_WIDTH = 1200;
 const FOOTER_WORDMARK_HEIGHT = 300;
@@ -108,6 +109,7 @@ const NAV = [
   { id: "story-about", label: "" },
   { id: "story-process", label: "" },
   { id: "story-education", label: "" },
+  { id: "story-opensource", label: "" },
   { id: "story-skills", label: "" },
   { id: "story-projects", label: "" },
 ];
@@ -728,6 +730,9 @@ export default function StoryPage({ onClose, onOpenWindow }) {
                 </div>
               </div>
             </section>
+
+            {/* Open Source */}
+            <OpenSourceSection />
 
             {/* Stack */}
             <section id="story-skills" className="scroll-mt-20 py-24 md:py-32">

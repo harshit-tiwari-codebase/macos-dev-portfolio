@@ -3,7 +3,7 @@ import {
   motion, useAnimationControls, useMotionValue, useReducedMotion, useSpring, useTransform,
 } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { FolderOpen, Gamepad2, Search, Sparkles } from "lucide-react";
+import { Gamepad2, Search } from "lucide-react";
 
 /* ─────────────────── TUNABLE CONSTANTS ─────────────────── */
 const RANGE               = 95;     // px of cursor influence radius (compact & precise)
@@ -251,7 +251,7 @@ function DockItem({ item, mouseX, base, magnify, activeWindow, reduce }) {
   const ref = useRef(null);
   const controls = useAnimationControls();
   const [pressed, setPressed] = useState(false);
-  const { id, label, image, Icon, CustomIcon, color, action, running, bounce, gradient } = item;
+  const { id, label, image, Icon, color, action, running, bounce, gradient } = item;
 
   /* ── Cosine magnification ── */
   const distance = useTransform(mouseX, (x) => {
@@ -410,17 +410,18 @@ const Dock = ({
       win("note", t("notes"), "/doc-icons/note.svg", "#f4c542"),
       win("resume", t("resume"), "/doc-icons/pdf.svg", "#df292f"),
       win("cli", t("terminal"), "/doc-icons/cli.svg", "#282b32"),
+      win("finder", "Finder", "/doc-icons/projects.svg", "#31a9f3"),
       link("linkedin", "LinkedIn", "/doc-icons/linkedin.svg", "#0a66c2", "https://www.linkedin.com/in/harshit-tiwari-48830b3b4/"),
       win("calendar", t("calendar") || "Calendar", "/doc-icons/calendar.svg", "#FF3B30"),
     ],
     [
       { id: "story", label: "My Journey", image: "/images/my-journey.svg", color: "#5B34E8", action: onOpenStory, running: isStoryOpen, bounce: true },
       win("ai", t("askAi"), "/doc-icons/harshit-ai.svg", "#6D28D9"),
+      win("skills", "Skills", "/doc-icons/achievements.svg", "#8b5cf6"),
       win("stats", t("stats"), "/doc-icons/github-stats.svg", "#10141a"),
       win("contact", t("contact"), "/doc-icons/mail.svg", "#168de2"),
       win("blog", t("blog"), "/doc-icons/blog.svg", "#f7f7fa"),
       win("achievements", t("achievements"), "/doc-icons/achievements.svg", "#f57c0f"),
-      { id: "finder", label: `Finder · ${t("soon")}`, Icon: FolderOpen, color: "#31a9f3" },
       { id: "game", label: `Mini Game · ${t("soon")}`, Icon: Gamepad2, color: "#ed6280" },
     ],
     [{ id: "trash", label: "Trash", CustomIcon: MacTrashIcon, gradient: "linear-gradient(145deg,#d8dde5 0%,#c2c8d2 40%,#b0b8c4 100%)" }],

@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import MacWindow from "./MacWindow";
 import TerminalPackage from "react-console-emulator";
 
@@ -14,6 +14,7 @@ const Cli = ({
   activeWindow,
   setActiveWindow,
 }) => {
+  const [commandHistory] = useState([]);
   const openWindow = (name) => {
     setWindowState((state) => ({ ...state, [name]: true }));
     setActiveWindow?.(name);
@@ -38,16 +39,95 @@ const Cli = ({
       fn: () => `
 Available commands:
 • projects     - View all GitHub projects
-• about        - Learn about Harshit
+• about        - Learn about Harshi
 • skills       - Technical skills & stack
 • education    - College & academics
-• open <app>   - Open app (projects, github, resume, note, spotify)
+• open <app>   - Open app (projects, github, resume, note, spotify, finder)
 • contact      - Social links & email
 • github       - Visit GitHub profile
 • linkedin     - Visit LinkedIn
 • leetcode     - Visit LeetCode profile
+• history      - Show command history
+• whoami       - Display current user
+• date         - Show current date
+• time         - Show current time
+• neofetch     - Display system info
+• cowsay       - ASCII cow says something
+• echo <text>  - Print text to terminal
+• pwd          - Print working directory
+• ls           - List files in directory
+• cat <file>   - Display file contents
 • clear        - Clear the terminal screen
 `,
+    },
+
+    history: {
+      fn: () => {
+        if (commandHistory.length === 0) {
+          return "No command history yet.";
+        }
+        return commandHistory.map((cmd, i) => `  ${i + 1}  ${cmd}`).join("\n");
+      },
+    },
+
+    neofetch: {
+      fn: () => `
+    ⠀⠀⠀⣀⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀      harshit@devfolio
+⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀      ───────────────────
+⠀⠀⠀⠀⠀⣠⣾⣿⣿⣿⣿⣿⣷⣄⠀⠀⠀⠀⠀      OS: HarshitOS (Browser)
+⠀⠀⠀⣠⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣄⠀⠀      Host: macOS Developer Portfolio
+⠀⣠⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣷⣄      Kernel: React 19 + Vite 8
+⠀⠙⠻⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠟⠁      Uptime: ${Math.floor(performance.now() / 1000)}s
+⠀⠀⠀⠀⠈⠙⠻⢿⣿⣿⣿⣿⣿⡿⠟⠁⠀⠀      Shell: zsh
+⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⠻⠟⠁⠀⠀⠀⠀⠀      DE: macOS Sonoma UI
+                                        Theme: Dark Mode
+                                        Icons: SF Symbols
+                                        Terminal: Interactive CLI
+                                        Memory: Optimized
+`,
+    },
+
+    cowsay: {
+      fn: (text = "Welcome to my portfolio!") => `
+ ${"_".repeat(text.length + 2)}
+< ${text} >
+ ${"-".repeat(text.length + 2)}
+        \\   ^__^
+         \\  (oo)\\_______
+            (__)\\       )\\/
+                ||----w |
+                ||     ||
+`,
+    },
+
+    echo: {
+      fn: (...args) => args.join(" "),
+    },
+
+    pwd: {
+      fn: () => "/Users/harshit/devfolio",
+    },
+
+    ls: {
+      fn: () => `
+projects.app      github.app       resume.pdf
+music.app         notes.txt        cli.app
+achievements      contact.txt      blog.app
+`,
+    },
+
+    cat: {
+      fn: (file) => {
+        if (!file) return "cat: missing file operand\nTry 'cat <filename>'";
+
+        const files = {
+          "readme.txt": "Welcome to Harshit's Developer Portfolio!\nBuilt with React 19, Tailwind CSS v4, and Framer Motion.\nExplore projects, check out the GitHub, or view the resume.",
+          "skills.txt": "React.js • TypeScript • Node.js • Express.js • MongoDB • Tailwind CSS • Framer Motion • GSAP • Git • REST APIs",
+          "about.txt": "Full Stack Developer & CSIT Student\nIPS IES Academy | 2nd Year B.Tech\nCGPA: 9.29\nPassionate about web development, UI/UX, and creating interactive experiences.",
+        };
+
+        return files[file] || `cat: ${file}: No such file or directory`;
+      },
     },
 
     about: {
@@ -108,7 +188,11 @@ Fetched projects from GitHub:
           openWindow("spotify");
           return "Opening Spotify window...";
         }
-        return `Unknown application '${target}'. Try: open projects, open resume, open github, open note, open spotify`;
+        if (["finder", "files"].includes(app)) {
+          openWindow("finder");
+          return "Opening Finder window...";
+        }
+        return `Unknown application '${target}'. Try: open projects, open resume, open github, open note, open spotify, open finder`;
       },
     },
 

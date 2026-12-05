@@ -5,6 +5,7 @@ import Dock from "../features/desktop/Dock";
 import Navbar from "../features/desktop/Navbar";
 import ControlCenter from "../features/desktop/ControlCenter";
 import Notification from "../features/desktop/Notification";
+import NotificationCenter from "../features/desktop/NotificationCenter";
 import Spotlight, { Palette } from "../features/desktop/Spotlight";
 import ProjectsWindow from "../features/windows/ProjectsWindow";
 import GitHubWindow from "../features/windows/GitHubWindow";
@@ -18,11 +19,13 @@ import ContactWindow from "../features/windows/ContactWindow";
 import BlogWindow from "../features/windows/BlogWindow";
 import AiChatWindow from "../features/windows/AiChatWindow";
 import CalendarWindow from "../features/windows/CalendarWindow";
+import FinderWindow from "../features/windows/FinderWindow";
+import SkillsWindow from "../features/windows/SkillsWindow";
 import DesktopIcons from "../features/desktop/DesktopIcons";
 import StoryPage from "../features/story/StoryPage";
 import BootScreen from "../features/desktop/BootScreen";
 import { AnimatePresence, motion } from "framer-motion";
-import { AppWindow, ExternalLink } from "lucide-react";
+import { AppWindow, ExternalLink, Folder, Award } from "lucide-react";
 
 const DEFAULT_WALLPAPER = "/images/macos-dark-abstract.jpg";
 
@@ -58,11 +61,14 @@ const App = () => {
     blog: false,
     ai: false,
     calendar: false,
+    finder: false,
+    skills: false,
   });
 
   const [storyOpen, setStoryOpen] = useState(false);
   const [activeWindow, setActiveWindow] = useState("projects");
   const [controlCenterOpen, setControlCenterOpen] = useState(false);
+  const [notificationCenterOpen, setNotificationCenterOpen] = useState(false);
   const [spotlightOpen, setSpotlightOpen] = useState(false);
 
   // Check if any window or story is active (for macOS widget ambient fading)
@@ -105,6 +111,26 @@ const App = () => {
   // Spotlight search items (Applications & Commands)
   const spotlightItems = useMemo(
     () => [
+      {
+        id: "app-finder",
+        title: "Finder",
+        subtitle: "Browse files and folders",
+        group: "Applications",
+        keywords: "finder files folders browse documents",
+        image: "/doc-icons/projects.svg",
+        icon: Folder,
+        action: () => handleOpenWindow("finder"),
+      },
+      {
+        id: "app-skills",
+        title: "Skills & Expertise",
+        subtitle: "Interactive skill visualization",
+        group: "Applications",
+        keywords: "skills expertise tech stack abilities proficiency",
+        image: "/doc-icons/achievements.svg",
+        icon: Award,
+        action: () => handleOpenWindow("skills"),
+      },
       {
         id: "app-ai",
         title: "Ask Harshit AI",
@@ -260,6 +286,8 @@ const App = () => {
             achievements: false,
             contact: false,
             blog: false,
+            finder: false,
+            skills: false,
           });
           setStoryOpen(false);
         },
@@ -343,6 +371,8 @@ const App = () => {
         setActiveWindow={setActiveWindow}
         controlCenterOpen={controlCenterOpen}
         setControlCenterOpen={setControlCenterOpen}
+        notificationCenterOpen={notificationCenterOpen}
+        setNotificationCenterOpen={setNotificationCenterOpen}
         setSpotlightOpen={setSpotlightOpen}
       />
 
@@ -362,6 +392,29 @@ const App = () => {
         setOpen={setSpotlightOpen}
         items={spotlightItems}
       />
+
+      {/* Notification Center Panel */}
+      <AnimatePresence>
+        {notificationCenterOpen && (
+          <NotificationCenter
+            isOpen={notificationCenterOpen}
+            onClose={() => setNotificationCenterOpen(false)}
+            initialNotifications={[
+              {
+                id: 1,
+                app: "Projects",
+                message: "Welcome to my portfolio! Explore 13+ GitHub repositories.",
+                icon: "/doc-icons/projects.svg",
+                color: "#3b82f6",
+                colorDark: "#1d4ed8",
+                time: "now",
+                action: handleOpenProjects,
+                actionLabel: "View Projects",
+              },
+            ]}
+          />
+        )}
+      </AnimatePresence>
 
       {/* Entry Notification Banner */}
       <Notification onOpenProjects={handleOpenProjects} />
@@ -434,6 +487,8 @@ const App = () => {
       {WindowState.blog && <BlogWindow windowName="blog" WindowState={WindowState} setWindowState={setWindowState} activeWindow={activeWindow} setActiveWindow={setActiveWindow} />}
       {WindowState.ai && <AiChatWindow windowName="ai" WindowState={WindowState} setWindowState={setWindowState} activeWindow={activeWindow} setActiveWindow={setActiveWindow} />}
       {WindowState.calendar && <CalendarWindow windowName="calendar" WindowState={WindowState} setWindowState={setWindowState} activeWindow={activeWindow} setActiveWindow={setActiveWindow} />}
+      {WindowState.finder && <FinderWindow windowName="finder" WindowState={WindowState} setWindowState={setWindowState} activeWindow={activeWindow} setActiveWindow={setActiveWindow} />}
+      {WindowState.skills && <SkillsWindow windowName="skills" WindowState={WindowState} setWindowState={setWindowState} activeWindow={activeWindow} setActiveWindow={setActiveWindow} />}
       </AnimatePresence>
 
       {/* Dedicated Immersive Story Page (Hero, About, Skills & VerifAi Path Animation) */}

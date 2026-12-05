@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import DateTime from "./DateTime";
-import { SlidersHorizontal, Image, Search, Globe2 } from "lucide-react";
+import { SlidersHorizontal, Image, Search, Globe2, Bell } from "lucide-react";
 
 const FONT_STACK =
   '-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", sans-serif';
@@ -48,11 +48,12 @@ const barButton =
   "flex h-[22px] cursor-pointer items-center rounded-[6px] px-2 text-[13px] transition-colors hover:bg-white/[0.16] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#64b0ff]";
 
 const Navbar = ({
-  WindowState,
   setWindowState,
   setActiveWindow,
   controlCenterOpen,
   setControlCenterOpen,
+  notificationCenterOpen,
+  setNotificationCenterOpen,
   setSpotlightOpen,
 }) => {
   const { t, i18n } = useTranslation();
@@ -277,6 +278,19 @@ const Navbar = ({
             aria-label="Spotlight Search"
           >
             <Search className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (setNotificationCenterOpen) setNotificationCenterOpen((prev) => !prev);
+            }}
+            className={`${barButton} px-1.5 ${notificationCenterOpen ? "bg-white/[0.22] text-white" : "text-white/90"}`}
+            title="Notification Center"
+            aria-label="Notification Center"
+            aria-pressed={!!notificationCenterOpen}
+          >
+            <Bell className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
 
           <button
