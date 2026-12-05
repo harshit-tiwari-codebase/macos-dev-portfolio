@@ -140,7 +140,7 @@ const ContactWindow = ({ windowName, WindowState, setWindowState, activeWindow, 
                     value={form.email}
                     onChange={(event) => setForm({ ...form, email: event.target.value })}
                     className={inputClass}
-                    placeholder="you@example.com"
+                    placeholder="harshit20112005@gmail.com"
                   />
                 </label>
               </div>
